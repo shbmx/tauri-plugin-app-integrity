@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>App integrity example</title>
+    <style>
+      body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: env(safe-area-inset-top) 16px 16px; }
+      button { display: block; width: 100%; margin: 8px 0; padding: 12px; font-size: 16px; }
+      pre { white-space: pre-wrap; word-break: break-all; background: #f2f2f2; padding: 8px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>App integrity</h1>
+    <p id="status">Checking support…</p>
+    <button id="attest">Attest a sample request</button>
+    <button id="reset">Reset the App Attest key</button>
+    <button id="dialog">Show the Play remediation dialog</button>
+    <pre id="log"></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

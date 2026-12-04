@@ -1,0 +1,97 @@
+[package]
+name = "tauri-plugin-app-integrity"
+version = "0.1.0"
+authors = ["Shubham"]
+description = "Device attestation for Tauri apps: Apple App Attest on iOS and macOS 27+, Google Play Integrity on Android."
+edition = "2024"
+rust-version = "1.92"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/shbmx/tauri-plugin-app-integrity"
+homepage = "https://github.com/shbmx/tauri-plugin-app-integrity"
+documentation = "https://docs.rs/tauri-plugin-app-integrity"
+keywords = ["tauri", "app-attest", "play-integrity", "attestation", "devicecheck"]
+categories = ["api-bindings", "authentication", "os::macos-apis"]
+links = "tauri-plugin-app-integrity"
+exclude = [
+  "/.github",
+  "/.tauri",
+  "/target",
+  "/examples",
+  "/dist-js",
+  "/guest-js",
+  "/node_modules",
+  "/package.json",
+  "/pnpm-lock.yaml",
+  "/rollup.config.js",
+  "/tsconfig.json",
+  "/ios/.build",
+  "/ios/.swiftpm",
+  "/ios/Package.resolved",
+  "/android/.tauri",
+  "/android/build",
+  "/android/.gradle",
+]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[package.metadata.platforms.support.ios]
+level = "full"
+notes = "iOS 14+. App Attest needs the App Attest capability."
+
+[package.metadata.platforms.support.android]
+level = "full"
+notes = "Google Play Integrity (Standard and Classic). Needs Google Play on the device."
+
+[package.metadata.platforms.support.macos]
+level = "partial"
+notes = "App Attest on macOS 27+ only, in a signed .app with the App Attest opt-in entitlement. Elsewhere getSupport() reports false and calls reject with UNSUPPORTED."
+
+[package.metadata.platforms.support.windows]
+level = "none"
+notes = "Commands reject with the UNSUPPORTED error code."
+
+[package.metadata.platforms.support.linux]
+level = "none"
+notes = "Commands reject with the UNSUPPORTED error code."
+
+[dependencies]
+base64 = "0.22"
+tauri = { version = "2.13", default-features = false }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+
+# Registering the Swift and Kotlin plugins needs Tauri's wry runtime, which every mobile Tauri app uses anyway.
+[target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
+tauri = { version = "2.13", default-features = false, features = ["wry"] }
+
+# macOS talks to DeviceCheck directly through the objc2 bindings (Tauri's Swift plugins are mobile-only).
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-device-check = { version = "0.3", default-features = false, features = [
+  "std",
+  "block2",
+  "DCAppAttestService",
+  "DCError",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+  "std",
+  "NSData",
+  "NSError",
+  "NSObject",
+  "NSProcessInfo",
+  "NSString",
+] }
+security-framework = { version = "3", features = ["OSX_10_15"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", default-features = false, features = ["sync"] }
+
+[dev-dependencies]
+serde_json = "1"
+tauri = { version = "2.13", default-features = false, features = ["test"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2.8", features = ["build"] }

@@ -1,0 +1,17 @@
+/.vs
+.DS_Store
+.Thumbs.db
+*.sublime*
+.idea/
+debug.log
+package-lock.json
+yarn.lock
+.vscode/settings.json
+
+/.tauri
+/target
+Cargo.lock
+node_modules/
+
+dist-js
+dist

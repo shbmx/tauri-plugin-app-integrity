@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-attest"
+description = "Enables the attest command without any pre-configured scope."
+commands.allow = ["attest"]
+
+[[permission]]
+identifier = "deny-attest"
+description = "Denies the attest command without any pre-configured scope."
+commands.deny = ["attest"]
