@@ -146,7 +146,8 @@ pub(crate) fn encode_client_data(client_data: &[u8]) -> Result<String> {
 }
 
 /// The key tag to use: `default` when none is given; rejects malformed tags.
-#[cfg_attr(any(target_os = "ios", target_os = "android"), allow(dead_code))]
+// Only the macOS implementation picks the key itself; Swift does it on iOS.
+#[cfg(any(target_os = "macos", test))]
 pub(crate) fn key_tag(tag: Option<&str>) -> Result<&str> {
   let tag = tag.unwrap_or(DEFAULT_KEY_TAG);
   if is_valid_key_tag(tag) {

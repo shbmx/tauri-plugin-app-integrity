@@ -215,16 +215,18 @@ class AppIntegrityPlugin: Plugin {
 
 // MARK: DeviceCheck
 
-/// DCAppAttestService with async calls and errors mapped to the plugin's codes.
+/// DCAppAttestService with async calls and errors mapped to the plugin's codes. Tauri may compile
+/// this package for an older deployment target than Package.swift states, so every entry point
+/// checks for iOS 14 at run time as well.
 enum AppAttest {
+  @available(iOS 14.0, *)
   static func service() throws -> DCAppAttestService {
-    guard #available(iOS 14.0, *), DCAppAttestService.shared.isSupported else {
-      throw PluginError.unsupported
-    }
+    guard DCAppAttestService.shared.isSupported else { throw PluginError.unsupported }
     return DCAppAttestService.shared
   }
 
   static func generateKey() async throws -> String {
+    guard #available(iOS 14.0, *) else { throw PluginError.unsupported }
     let service = try service()
     return try await withCheckedThrowingContinuation { continuation in
       service.generateKey { keyId, error in
@@ -234,6 +236,7 @@ enum AppAttest {
   }
 
   static func attest(_ keyId: String, hash: Data) async throws -> Data {
+    guard #available(iOS 14.0, *) else { throw PluginError.unsupported }
     let service = try service()
     return try await withCheckedThrowingContinuation { continuation in
       service.attestKey(keyId, clientDataHash: hash) { attestation, error in
@@ -243,6 +246,7 @@ enum AppAttest {
   }
 
   static func assert(_ keyId: String, hash: Data) async throws -> Data {
+    guard #available(iOS 14.0, *) else { throw PluginError.unsupported }
     let service = try service()
     return try await withCheckedThrowingContinuation { continuation in
       service.generateAssertion(keyId, clientDataHash: hash) { assertion, error in
