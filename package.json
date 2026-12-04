@@ -42,6 +42,7 @@
   "scripts": {
     "build": "rollup -c",
     "typecheck": "tsc",
+    "prepare": "pnpm build",
     "prepublishOnly": "pnpm build"
   },
   "dependencies": {
